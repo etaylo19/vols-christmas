@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Twelve Days of Vols Christmas</title>
+<meta name="description" content="Twelve Days of Christmas for the 2026 Tennessee Volunteers: one gift unwrapped each day from December 14 to Christmas.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Vols Xmas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a fan's Christmas countdown
+   IDEA twelve wrapped gifts under the lights, unwrapped one per day like the carol
+   PICTURE gift boxes in Tennessee orange, white, evergreen and end-zone checkerboard; jersey drawings and photos inside
+   COLOUR evergreen night ground, Tennessee orange #FF8200 (PMS 151), white, smokey grey
+   TYPE Graduate (varsity lettering) + Nunito
+   LAYOUT header with lights and countdown, then 4x3 gifts; 3 columns at 720px, 2 on phones */
+:root{--orange:#ff8200;--green:#0f3a2a;--green2:#16503a;--smokey:#58595b;--ink:#1d1d1f;--card:light-dark(#ffffff,#1c2320);--text:light-dark(#1d1d1f,#f1efe9);--muted:light-dark(#5b5d5f,#b5b8b4);color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--green);color:#fff;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrapw{max-width:1120px;margin:0 auto}
+header{position:relative;padding-top:calc(env(safe-area-inset-top,0px) + 64px);padding-bottom:28px;background:radial-gradient(120% 90% at 50% 0%,var(--green2),var(--green))}
+.lights{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:56px;width:100%}
+h1{font:400 clamp(30px,5vw,54px)/1.08 Graduate,Georgia,serif;margin:0 0 10px;letter-spacing:.01em;max-width:18ch}
+.sub{margin:0;max-width:58ch;opacity:.9;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px}
+.stat{font-size:15px;opacity:.95}
+.stat strong{display:block;font:400 26px/1.15 Graduate,Georgia,serif;color:var(--orange)}
+.checker{height:18px;background:repeating-conic-gradient(var(--orange) 0 25%,#fff 0 50%) 0 0/18px 18px}
+main{padding-block:clamp(24px,4vw,48px)}
+.gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.gift{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:12px;cursor:pointer;font:inherit;color:inherit;background:var(--card);overflow:hidden;text-align:left;box-shadow:0 6px 0 rgb(0 0 0 / .25)}
+.gift:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.inside{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--card);color:var(--text)}
+.thumb{background:#fff;display:grid;place-items:center;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.thumb img{max-width:88%;max-height:88%;object-fit:contain}
+.cap{padding:10px 12px 12px;font-size:14px;line-height:1.35}
+.cap b{display:block;font:400 13px/1.2 Graduate,Georgia,serif;color:var(--orange);margin-bottom:3px}
+.cap span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.paper{position:absolute;inset:0;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
+.p0 .paper{background:var(--orange);--rib:#fff}
+.p1 .paper{background:#fff;--rib:var(--orange)}
+.p2 .paper{background:#1f6b48;--rib:var(--orange)}
+.p3 .paper{background:repeating-conic-gradient(var(--orange) 0 25%,#fff 0 50%) 0 0/34px 34px;--rib:#1f6b48}
+.paper::before,.paper::after{content:"";position:absolute;background:var(--rib)}
+.paper::before{left:50%;top:0;bottom:0;width:16%;transform:translateX(-50%)}
+.paper::after{top:40%;left:0;right:0;height:13%}
+.bow{position:absolute;left:50%;top:40%;width:58%;transform:translate(-50%,-62%);z-index:1}
+.tag{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px;box-shadow:0 2px 0 rgb(0 0 0 / .15)}
+.p1 .tag{box-shadow:inset 0 0 0 2px var(--orange)}
+.tag b{display:block;font:400 clamp(16px,2vw,22px)/1.1 Graduate,Georgia,serif}
+.tag small{font-size:13px;color:var(--smokey);font-weight:700}
+.lock{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgb(0 0 0 / .45);display:grid;place-items:center;z-index:2}
+.lock svg{width:14px;height:14px}
+.gift.ready{box-shadow:0 6px 0 rgb(0 0 0 / .25),0 0 0 3px var(--orange)}
+.gift.today.ready{animation:glow 1.5s ease-in-out infinite alternate}
+.gift.locked .paper{filter:saturate(.75) brightness(.92)}
+.gift.unwrap .paper{transform:translateY(-115%) rotate(-10deg);opacity:0}
+.gift.shake{animation:shake .4s}
+.flag{position:absolute;left:10px;top:10px;z-index:2;background:var(--smokey);color:#fff;font:400 12px/1 Graduate,Georgia,serif;padding:6px 8px;border-radius:6px}
+@keyframes glow{from{box-shadow:0 6px 0 rgb(0 0 0 / .25),0 0 0 3px var(--orange)}to{box-shadow:0 6px 0 rgb(0 0 0 / .25),0 0 0 3px var(--orange),0 0 26px 6px var(--orange)}}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.note{min-height:1.6em;margin:18px 0 0;font-weight:700}
+footer{background:light-dark(#fff,#0b1410);color:var(--muted);font-size:14px;padding-block:20px 30px}
+.modal{position:fixed;inset:0;background:rgb(5 15 10 / .72);display:grid;place-items:center;padding:16px;z-index:10}
+.sheet{background:var(--card);color:var(--text);border-radius:18px;width:100%;max-width:600px;max-height:calc(100svh - 32px);overflow:auto;box-shadow:0 24px 60px rgb(0 0 0 / .4)}
+.art{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.art img{max-width:86%;max-height:86%;object-fit:contain}
+.missing{color:#555;font-weight:700;padding:20px;text-align:center}
+.txt{padding:18px 24px 22px}
+.kick{margin:0;font-weight:800;color:var(--smokey);font-size:14px}
+.lyric{margin:6px 0 4px;font-size:17px}
+.gifttxt{font:400 clamp(24px,4.4vw,32px)/1.2 Graduate,Georgia,serif;margin:0 0 14px;color:light-dark(#c25f00,var(--orange))}
+.prev{list-style:none;margin:0 0 18px;padding:12px 0 0;border-top:1px solid light-dark(#e6e2da,#2e3833);color:var(--muted);font-size:15px}
+.prev li{padding:2px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:10px 16px;border:0;border-radius:10px;cursor:pointer;background:light-dark(#efece6,#2a332f);color:var(--text)}
+.btn.main{background:var(--orange);color:#1d1d1f;margin-left:auto}
+.btn:disabled{opacity:.4;cursor:default}
+@media(max-width:900px){.gifts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.paper{transition:none}.gift.today.ready,.gift.shake{animation:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <svg class="lights" id="lights" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrapw">
+    <h1>The Twelve Days of a Vols Christmas</h1>
+    <p class="sub">Twelve gifts for the 2026 Tennessee Volunteers. One unwraps each day, from December 14 to Christmas morning.</p>
+    <div class="stats">
+      <div class="stat"><strong id="count">0 of 12</strong>gifts unwrapped</div>
+      <div class="stat"><strong id="next"></strong><span id="nextLbl"></span></div>
+      <div class="stat"><strong>Sat, Dec 19</strong>home playoff game vs Iowa</div>
+    </div>
+  </div>
+</header>
+<div class="checker" aria-hidden="true"></div>
+<main class="band">
+  <div class="wrapw">
+    <div class="gifts" id="gifts"></div>
+    <p class="note" id="note" aria-live="polite"></p>
+  </div>
+</main>
+<footer class="band"><div class="wrapw">Each gift unwraps at midnight on its day, by the clock on your device. Unwrapped gifts stay open on this device. Go Vols!</div></footer>
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mGift">
+    <div class="art" id="mArt"></div>
+    <div class="txt">
+      <p class="kick" id="mKick"></p>
+      <p class="lyric" id="mLyric"></p>
+      <p class="gifttxt" id="mGift"></p>
+      <ul class="prev" id="mPrev"></ul>
+      <div class="acts">
+        <button class="btn" id="bPrev">&larr; Previous</button>
+        <button class="btn" id="bNext">Next &rarr;</button>
+        <button class="btn main" id="bClose">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+{
+/* ---- Edit the twelve days here ----
+   jersey: number + skin ("white" or "brown"), OR img: a file name in the same folder as this page */
+const DAYS=[
+ {text:"A healthy George MacIntyre.",jersey:"15",skin:"white"},
+ {text:"A healthy DeSean Bishop.",jersey:"18",skin:"brown"},
+ {text:"Two touchdowns from Braylon Staley.",jersey:"14",skin:"brown"},
+ {text:"Ten tackles from Arion Carter.",jersey:"7",skin:"brown"},
+ {text:"An interception by Jeremiah Telander.",jersey:"22",skin:"white"},
+ {text:"A CFB victory over Iowa.",img:"game-day.png",flag:"Game day"},
+ {text:"A transfer portal full of opportunities.",img:"jerseys.png"},
+ {text:"A contract extension for Coach Knowles.",img:"contract.png"},
+ {text:"A top five recruiting class.",img:"top5.png"},
+ {text:"That DGG lives up to expectations.",jersey:"0",skin:"brown"},
+ {text:"A CFB victory over Notre Dame.",img:"power-t.png"},
+ {text:"A CFB National Championship!",img:"power-t.png"}
+];
+const YEAR=2026,FIRST=14;
+const ORD=["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth"];
+const SKIN={white:["#f1c6a3","#d7a17c"],brown:["#8a5536","#6a3f26"]};
+const $=id=>document.getElementById(id);
+const peek=/[?&]peek/.test(location.search);
+const KEY="vols12-opened";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const dateOf=n=>new Date(YEAR,11,FIRST+n);
+const isOpen=n=>peek||new Date()>=dateOf(n);
+const fmt=(n,o)=>dateOf(n).toLocaleDateString("en-US",o);
+let uid=0,shown=0;
+
+function jersey(num,skin){
+ const [s,sd]=SKIN[skin]||SKIN.white,u="j"+(uid++);
+ const O="#ff8200",OD="#e06f00";
+ let snow="";for(let i=0;i<34;i++){const x=(i*97)%400,y=(i*53)%300;snow+=`<circle cx="${x}" cy="${y}" r="${1+(i%3)}" fill="#fff" opacity=".7"/>`}
+ const bulbs=["#ff8200","#ffffff","#ff3b3b","#7fe0a0"];
+ let lights=`<path d="M-5 14Q50 40 100 16T200 16T300 16T405 14" stroke="#0a2a1e" stroke-width="2" fill="none"/>`;
+ for(let i=0;i<9;i++){const x=12+i*47,y=i%2?30:22;lights+=`<ellipse cx="${x}" cy="${y+8}" rx="6" ry="9" fill="${bulbs[i%4]}"/><circle cx="${x}" cy="${y+8}" r="15" fill="${bulbs[i%4]}" opacity=".2"/>`}
+ const sz=num.length>1?118:136;
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16503a"/><stop offset="1" stop-color="#0c3324"/></linearGradient></defs><rect width="400" height="300" fill="url(#${u})"/>${snow}
+ <path d="M66 128Q56 214 62 300H120Q118 214 124 138Z" fill="${s}"/><path d="M334 128Q344 214 338 300H280Q282 214 276 138Z" fill="${s}"/>
+ <path d="M104 132Q102 214 108 300H120Q118 214 124 138Z" fill="${sd}" opacity=".6"/><path d="M296 132Q298 214 292 300H280Q282 214 276 138Z" fill="${sd}" opacity=".6"/>
+ <path d="M172 -4H228V60H172Z" fill="${s}"/><path d="M172 34Q200 52 228 34V60H172Z" fill="${sd}"/>
+ <path d="M120 300V150L68 132L86 58Q130 36 170 30Q200 72 230 30Q270 36 314 58L332 132L280 150V300Z" fill="${O}"/>
+ <path d="M120 300V150L68 132L76 104L124 120Q118 210 130 300Z" fill="${OD}" opacity=".55"/><path d="M280 300V150L332 132L324 104L276 120Q282 210 270 300Z" fill="${OD}" opacity=".55"/>
+ <path d="M72 118L122 136M75 108L124 126" stroke="#fff" stroke-width="5"/><path d="M328 118L278 136M325 108L276 126" stroke="#fff" stroke-width="5"/>
+ <path d="M170 30Q200 72 230 30" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round"/>
+ <text x="101" y="94" font-family="Graduate,Georgia,serif" font-size="24" fill="#fff" text-anchor="middle" transform="rotate(-14 101 94)">${num}</text><text x="299" y="94" font-family="Graduate,Georgia,serif" font-size="24" fill="#fff" text-anchor="middle" transform="rotate(14 299 94)">${num}</text>
+ <text x="200" y="${150+sz*.72}" font-family="Graduate,Georgia,serif" font-size="${sz}" fill="#fff" text-anchor="middle">${num}</text>
+ ${lights}</svg>`;
+}
+function picture(d,i){
+ if(d.jersey!=null)return jersey(d.jersey,d.skin);
+ return `<img src="${d.img}" alt="Day ${i+1}: ${d.text.replace(/"/g,"&quot;")}" onerror="this.outerHTML='<div class=missing>Upload ${d.img} next to index.html</div>'">`;
+}
+const bow=`<svg class="bow" viewBox="0 0 100 60" aria-hidden="true"><path d="M50 32C30 2 6 6 8 26C10 44 34 40 50 32Z" fill="var(--rib)"/><path d="M50 32C70 2 94 6 92 26C90 44 66 40 50 32Z" fill="var(--rib)"/><path d="M46 34L34 60L44 56L50 38ZM54 34L66 60L56 56L50 38Z" fill="var(--rib)"/><circle cx="50" cy="32" r="9" fill="var(--rib)" stroke="rgb(0 0 0 / .18)" stroke-width="2"/></svg>`;
+const lockSvg=`<span class="lock"><svg viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="8" rx="2" fill="#fff"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#fff" stroke-width="1.8" fill="none"/></svg></span>`;
+
+function drawLights(){
+ const el=$("lights"),W=el.clientWidth||1200,cs=["#ff8200","#ffffff","#ff3b3b","#7fe0a0"];
+ el.setAttribute("viewBox",`0 0 ${W} 56`);
+ let s="",n=Math.max(8,Math.round(W/70)),seg=W/n,p=`M0 10`;
+ for(let i=0;i<n;i++)p+=`Q${i*seg+seg/2} 34 ${(i+1)*seg} 10`;
+ s+=`<path d="${p}" stroke="#062217" stroke-width="2.5" fill="none"/>`;
+ for(let i=0;i<n;i++){const x=i*seg+seg/2,c=cs[i%4];s+=`<circle cx="${x}" cy="30" r="16" fill="${c}" opacity=".22"/><rect x="${x-4}" y="18" width="8" height="6" fill="#333"/><ellipse cx="${x}" cy="31" rx="7" ry="10" fill="${c}"/>`}
+ el.innerHTML=s;
+}
+
+function render(){
+ const op=store.get(),now=new Date();
+ $("count").textContent=`${op.filter(isOpen).length} of 12`;
+ $("gifts").innerHTML=DAYS.map((d,i)=>{
+  const open=op.includes(i)&&isOpen(i),ready=isOpen(i)&&!open,today=dateOf(i).toDateString()===now.toDateString();
+  const cls=open?"open":ready?"ready":"locked";
+  const inside=(open||ready)?`<span class="inside"><span class="thumb">${picture(d,i)}</span><span class="cap"><b>Day ${i+1} &middot; ${fmt(i,{month:"short",day:"numeric"})}</b><span>${d.text}</span></span></span>`:"";
+  const wrap=open?"":`<span class="paper">${bow}<span class="tag"><b>Day ${i+1}</b><small>${fmt(i,{weekday:"short",month:"short",day:"numeric"})}</small></span></span>`;
+  const label=open?`Day ${i+1}, unwrapped: ${d.text}`:ready?`Unwrap day ${i+1}`:`Day ${i+1}, locked until ${fmt(i,{month:"long",day:"numeric"})}`;
+  return `<button class="gift p${i%4} ${cls}${today?" today":""}" data-i="${i}" aria-label="${label.replace(/"/g,"&quot;")}">${inside}${wrap}${d.flag&&!open?`<span class="flag">${d.flag}</span>`:""}${cls==="locked"?lockSvg:""}</button>`;
+ }).join("");
+ tick();
+}
+function tick(){
+ const n=DAYS.findIndex((_,i)=>!isOpen(i));
+ if(n<0){$("next").textContent="Merry Christmas";$("nextLbl").textContent="all twelve gifts are ready";return}
+ const ms=dateOf(n)-new Date(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ $("next").textContent=d>0?`${d}d ${h}h`:`${h}h ${m}m`;
+ $("nextLbl").textContent=n===0?"until the first gift":`until gift ${n+1}`;
+}
+function openModal(i){
+ shown=i;const d=DAYS[i];
+ $("mArt").innerHTML=picture(d,i);
+ $("mKick").textContent=`Day ${i+1} · ${fmt(i,{weekday:"long",month:"long",day:"numeric"})}`;
+ $("mLyric").textContent=`On the ${ORD[i]} day of Christmas, my true love gave to me:`;
+ $("mGift").textContent=d.text;
+ const prev=[];for(let k=i-1;k>=0;k--){let t=DAYS[k].text;if(k===0&&i>0)t="And "+t.charAt(0).toLowerCase()+t.slice(1);prev.push(t)}
+ $("mPrev").innerHTML=prev.map(t=>`<li>${t}</li>`).join("");$("mPrev").hidden=!prev.length;
+ const op=store.get().filter(isOpen).sort((a,b)=>a-b),k=op.indexOf(i);
+ $("bPrev").disabled=k<=0;$("bNext").disabled=k<0||k>=op.length-1;
+ $("modal").hidden=false;$("bClose").focus();
+}
+function step(dir){const op=store.get().filter(isOpen).sort((a,b)=>a-b),k=op.indexOf(shown);if(op[k+dir]!=null)openModal(op[k+dir])}
+function closeModal(){$("modal").hidden=true;const b=document.querySelector(`.gift[data-i="${shown}"]`);if(b)b.focus()}
+
+$("gifts").addEventListener("click",e=>{
+ const b=e.target.closest(".gift");if(!b)return;const i=+b.dataset.i;
+ if(b.classList.contains("locked")){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("note").textContent=`No peeking! Gift ${i+1} unwraps on ${fmt(i,{weekday:"long",month:"long",day:"numeric"})}.`;return}
+ if(b.classList.contains("open")){openModal(i);return}
+ const op=store.get();if(!op.includes(i))op.push(i);store.set(op);$("note").textContent="";
+ b.classList.add("unwrap");
+ const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ setTimeout(()=>{render();openModal(i)},fast?50:850);
+});
+$("bPrev").onclick=()=>step(-1);$("bNext").onclick=()=>step(1);$("bClose").onclick=closeModal;
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+addEventListener("keydown",e=>{if($("modal").hidden)return;if(e.key==="Escape")closeModal();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+const lightsRO=new ResizeObserver(drawLights);lightsRO.observe($("lights"));
+setInterval(()=>{const want=DAYS.filter((_,i)=>isOpen(i)).length,have=document.querySelectorAll(".gift:not(.locked)").length;if(want!==have&&$("modal").hidden)render();else tick()},30000);
+render();
+}
+</script>
+</body>
+</html>
